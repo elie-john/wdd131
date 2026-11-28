@@ -14,6 +14,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   color: var(--ink);
@@ -24,7 +28,7 @@ body {
 
 .site-header {
   background: var(--navy);
-  color: white;
+  color: var(--white);
 }
 
 .header-inner {
@@ -39,7 +43,7 @@ body {
 }
 
 .brand {
-  color: white;
+  color: var(--white);
   text-decoration: none;
   font-size: 1.6rem;
   font-weight: bold;
@@ -54,13 +58,17 @@ body {
 }
 
 .filter-button {
+  display: inline-block;
   border: none;
   border-radius: 25px;
   padding: 10px 18px;
-  color: white;
+  color: var(--white);
   background: transparent;
   cursor: pointer;
   font-weight: bold;
+  font-family: inherit;
+  font-size: 1rem;
+  text-decoration: none;
 }
 
 .filter-button:hover,
@@ -127,7 +135,7 @@ h1 {
 }
 
 .temple-card {
-  background: white;
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
@@ -137,6 +145,7 @@ h1 {
 .temple-card h3 {
   color: var(--navy);
   font-size: 1.4rem;
+  margin-top: 0;
 }
 
 .card-content {
@@ -172,6 +181,12 @@ h1 {
   object-fit: cover;
 }
 
+.image-unavailable {
+  object-fit: contain;
+  padding: 20px;
+  background: #e9edf2;
+}
+
 .empty-message {
   grid-column: 1 / -1;
   text-align: center;
@@ -180,7 +195,7 @@ h1 {
 
 .site-footer {
   background: var(--navy-dark);
-  color: white;
+  color: var(--white);
   text-align: center;
   padding: 20px;
   font-size: 14px;
@@ -205,10 +220,12 @@ h1 {
   .menu-toggle {
     display: block;
     background: transparent;
-    color: white;
-    border: 1px solid white;
+    color: var(--white);
+    border: 1px solid var(--white);
+    border-radius: 5px;
     padding: 8px 12px;
     font-size: 20px;
+    cursor: pointer;
   }
 
   .main-nav {
@@ -227,6 +244,7 @@ h1 {
 
   .filter-button {
     width: 100%;
+    text-align: center;
   }
 
   .temple-gallery {
@@ -239,8 +257,11 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   * {
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0.01ms;
   }
 }

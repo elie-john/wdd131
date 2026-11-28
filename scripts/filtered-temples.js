@@ -76,8 +76,9 @@ const temples = [
 
 const gallery = document.querySelector("#temple-gallery");
 const resultCount = document.querySelector("#result-count");
-const filterButtons = document.querySelectorAll(".filter-button");
+const filterLinks = document.querySelectorAll(".filter-button");
 const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector(".main-nav");
 
 function getDedicationYear(temple) {
   return Number(temple.dedicated.split(",")[0]);
@@ -126,7 +127,11 @@ function createTempleCard(temple) {
   image.addEventListener("error", () => {
     image.alt = `Image unavailable for ${temple.templeName}`;
     image.classList.add("image-unavailable");
-    console.error(`Unable to load temple image: ${temple.templeName}`, temple.imageUrl);
+    image.removeAttribute("src");
+    console.error(
+      `Unable to load temple image: ${temple.templeName}`,
+      temple.imageUrl
+    );
   });
 
   content.appendChild(heading);
@@ -185,32 +190,37 @@ function filterTemples(filterName) {
   }
 }
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const selectedFilter = button.dataset.filter;
+filterLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
 
+    const selectedFilter = link.dataset.filter;
     const filteredTemples = filterTemples(selectedFilter);
 
     displayTemples(filteredTemples);
 
-    filterButtons.forEach((item) => {
-      const isActive = item === button;
+    filterLinks.forEach((item) => {
+      const isActive = item === link;
 
       item.classList.toggle("active", isActive);
-      item.setAttribute("aria-pressed", String(isActive));
+
+      if (isActive) {
+        item.setAttribute("aria-current", "page");
+      } else {
+        item.removeAttribute("aria-current");
+      }
     });
 
-    document.querySelector(".main-nav").classList.remove("open");
+    navigation.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
   });
 });
 
 menuToggle.addEventListener("click", () => {
-  const navigation = document.querySelector(".main-nav");
   const isOpen = navigation.classList.toggle("open");
 
   menuToggle.setAttribute("aria-expanded", String(isOpen));
-
   menuToggle.setAttribute(
     "aria-label",
     isOpen ? "Close navigation menu" : "Open navigation menu"
