@@ -1,0 +1,75 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Explore temples around the world.">
+  <meta name="author" content="WDD 131 Student">
+
+  <title>Temple Album | Filtered Temples</title>
+
+  <link rel="stylesheet" href="styles/filtered-temples.css">
+  <script src="scripts/filtered-temples.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a class="brand" href="filtered-temples.html">
+        Temple Album
+      </a>
+
+      <button class="menu-toggle" type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false">☰</button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><button class="filter-button active" data-filter="home">Home</button></li>
+          <li><button class="filter-button" data-filter="old">Old</button></li>
+          <li><button class="filter-button" data-filter="new">New</button></li>
+          <li><button class="filter-button" data-filter="large">Large</button></li>
+          <li><button class="filter-button" data-filter="small">Small</button></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-intro">
+      <p class="eyebrow">A worldwide collection</p>
+      <h1 id="page-title">Temple Album</h1>
+      <p class="intro-copy">
+        Discover sacred places around the world through their locations,
+        dedication dates, and architecture.
+      </p>
+    </section>
+
+    <section class="gallery-section">
+
+      <div class="gallery-heading">
+        <div>
+          <h2>Explore the temples</h2>
+          <p id="result-count">Showing all temples</p>
+        </div>
+      </div>
+
+      <div id="temple-gallery" class="temple-gallery"></div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="current-year"></span> Temple Album</p>
+    <p>Last modified: <span id="last-modified"></span></p>
+  </footer>
+
+</body>
+</html>
