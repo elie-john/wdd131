@@ -1,4 +1,6 @@
 
+"use strict";
+
 const temples = [
   {
     templeName: "Aba Nigeria",
@@ -49,54 +51,50 @@ const temples = [
     area: 116642,
     imageUrl: "https://content.churchofjesuschrist.org/templesldsorg/bc/Temples/photo-galleries/mexico-city-mexico/400x250/mexico-city-temple-exterior-1518361-wallpaper.jpg"
   },
-
-  // Three additional temples
-
   {
     templeName: "Salt Lake Utah",
     location: "Salt Lake City, Utah, United States",
     dedicated: "1893, April, 6",
     area: 382207,
-    imageUrl: "https://churchofjesuschristtemples.org/assets/img/temples/salt-lake-temple/salt-lake-temple-4037.jpg"
+    imageUrl: "https://www.churchofjesuschrist.org/imgs/c8f9e392284fb5ab45815e69507af83d668097bd/full/,500/0/default"
   },
   {
     templeName: "Rome Italy",
     location: "Rome, Italy",
     dedicated: "2019, March, 10",
     area: 41010,
-    imageUrl: "https://churchofjesuschristtemples.org/assets/img/temples/rome-italy-temple/rome-italy-temple-3977.jpg"
+    imageUrl: "https://www.churchofjesuschrist.org/imgs/60ecad34b8ccba920297633d3f3b4763a7785667/full/800,/0/default"
   },
   {
     templeName: "Durban South Africa",
     location: "Umhlanga, KwaZulu-Natal, South Africa",
     dedicated: "2020, February, 16",
     area: 19860,
-    imageUrl: "https://churchofjesuschristtemples.org/assets/img/temples/durban-south-africa-temple/durban-south-africa-temple-3654.jpg"
+    imageUrl: "https://www.churchofjesuschrist.org/imgs/61869e7ef5c903d7986efaf673c7e07cd0333b33/full/800,/0/default"
   }
 ];
 
 const gallery = document.querySelector("#temple-gallery");
 const resultCount = document.querySelector("#result-count");
 const filterButtons = document.querySelectorAll(".filter-button");
+const menuToggle = document.querySelector(".menu-toggle");
 
-// Get the dedication year
 function getDedicationYear(temple) {
   return Number(temple.dedicated.split(",")[0]);
 }
 
-// Create an individual temple card
 function createTempleCard(temple) {
   const card = document.createElement("article");
-  card.className = "temple-card";
+  card.classList.add("temple-card");
 
   const content = document.createElement("div");
-  content.className = "card-content";
+  content.classList.add("card-content");
 
   const heading = document.createElement("h3");
   heading.textContent = temple.templeName;
 
   const details = document.createElement("dl");
-  details.className = "temple-details";
+  details.classList.add("temple-details");
 
   const detailItems = [
     ["Location", temple.location],
@@ -108,41 +106,48 @@ function createTempleCard(temple) {
     const wrapper = document.createElement("div");
 
     const term = document.createElement("dt");
-    const description = document.createElement("dd");
-
     term.textContent = label;
+
+    const description = document.createElement("dd");
     description.textContent = value;
 
-    wrapper.append(term, description);
-    details.append(wrapper);
+    wrapper.appendChild(term);
+    wrapper.appendChild(description);
+    details.appendChild(wrapper);
   });
 
   const image = document.createElement("img");
-
   image.src = temple.imageUrl;
   image.alt = `${temple.templeName} temple exterior`;
   image.loading = "lazy";
   image.width = 400;
   image.height = 250;
 
-  content.append(heading, details);
-  card.append(content, image);
+  image.addEventListener("error", () => {
+    image.alt = `Image unavailable for ${temple.templeName}`;
+    image.classList.add("image-unavailable");
+    console.error(`Unable to load temple image: ${temple.templeName}`, temple.imageUrl);
+  });
+
+  content.appendChild(heading);
+  content.appendChild(details);
+  card.appendChild(content);
+  card.appendChild(image);
 
   return card;
 }
 
-// Display temples on the page
 function displayTemples(templeList) {
   gallery.replaceChildren();
 
   if (templeList.length === 0) {
     const message = document.createElement("p");
-    message.className = "empty-message";
+    message.classList.add("empty-message");
     message.textContent = "No temples match this filter.";
-    gallery.append(message);
+    gallery.appendChild(message);
   } else {
     templeList.forEach((temple) => {
-      gallery.append(createTempleCard(temple));
+      gallery.appendChild(createTempleCard(temple));
     });
   }
 
@@ -150,44 +155,43 @@ function displayTemples(templeList) {
     `Showing ${templeList.length} of ${temples.length} temples`;
 }
 
-// Filter temples
 function filterTemples(filterName) {
   switch (filterName) {
+    case "home":
+      return temples;
 
     case "old":
       return temples.filter(
-        temple => getDedicationYear(temple) < 1900
+        (temple) => getDedicationYear(temple) < 1900
       );
 
     case "new":
       return temples.filter(
-        temple => getDedicationYear(temple) > 2000
+        (temple) => getDedicationYear(temple) > 2000
       );
 
     case "large":
       return temples.filter(
-        temple => temple.area > 90000
+        (temple) => temple.area > 90000
       );
 
     case "small":
       return temples.filter(
-        temple => temple.area < 10000
+        (temple) => temple.area < 10000
       );
 
-    case "home":
     default:
       return temples;
   }
 }
 
-// Add click events to navigation buttons
 filterButtons.forEach((button) => {
-
   button.addEventListener("click", () => {
-
     const selectedFilter = button.dataset.filter;
 
-    displayTemples(filterTemples(selectedFilter));
+    const filteredTemples = filterTemples(selectedFilter);
+
+    displayTemples(filteredTemples);
 
     filterButtons.forEach((item) => {
       const isActive = item === button;
@@ -197,21 +201,13 @@ filterButtons.forEach((button) => {
     });
 
     document.querySelector(".main-nav").classList.remove("open");
-
-    document.querySelector(".menu-toggle")
-      .setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-expanded", "false");
   });
-
 });
 
-// Mobile navigation menu
-const menuToggle = document.querySelector(".menu-toggle");
-
 menuToggle.addEventListener("click", () => {
-
-  const nav = document.querySelector(".main-nav");
-
-  const isOpen = nav.classList.toggle("open");
+  const navigation = document.querySelector(".main-nav");
+  const isOpen = navigation.classList.toggle("open");
 
   menuToggle.setAttribute("aria-expanded", String(isOpen));
 
@@ -219,15 +215,12 @@ menuToggle.addEventListener("click", () => {
     "aria-label",
     isOpen ? "Close navigation menu" : "Open navigation menu"
   );
-
 });
 
-// Footer year and last modified date
 document.querySelector("#current-year").textContent =
   new Date().getFullYear();
 
 document.querySelector("#last-modified").textContent =
   document.lastModified;
 
-// Display all temples when the page loads
 displayTemples(temples);
