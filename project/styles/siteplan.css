@@ -1,13 +1,11 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
-
-/* General styles */
 :root {
-    --forest: #234B3A;
-    --cream: #FFF8E8;
-    --gold: #D89B32;
-    --charcoal: #292D29;
+    --burgundy: #632D35;
+    --cream: #FFF4E5;
+    --orange: #C45A27;
+    --chocolate: #382820;
     --white: #FFFFFF;
+    --light-beige: #F2E4D1;
+    --border: #D8C8B6;
 }
 
 * {
@@ -17,13 +15,13 @@
 body {
     margin: 0;
     background-color: var(--cream);
-    color: var(--charcoal);
+    color: var(--chocolate);
     font-family: 'Open Sans', sans-serif;
     line-height: 1.7;
 }
 
 header {
-    background-color: var(--forest);
+    background-color: var(--burgundy);
     color: var(--white);
     padding: 35px 5%;
 }
@@ -38,13 +36,14 @@ header {
 
 .logo {
     background-color: var(--cream);
-    color: var(--forest);
+    color: var(--burgundy);
     border-radius: 50%;
     width: 75px;
     height: 75px;
     display: grid;
     place-items: center;
     font-size: 38px;
+    flex-shrink: 0;
 }
 
 .eyebrow {
@@ -75,16 +74,16 @@ section {
 }
 
 h2 {
-    color: var(--forest);
+    color: var(--burgundy);
     font-size: 1.7rem;
-    border-bottom: 4px solid var(--gold);
+    border-bottom: 4px solid var(--orange);
     display: inline-block;
     padding-bottom: 5px;
     margin-bottom: 15px;
 }
 
 h3 {
-    color: var(--forest);
+    color: var(--burgundy);
 }
 
 p,
@@ -97,12 +96,13 @@ li {
 }
 
 code {
-    background-color: #E5EBD9;
+    background-color: var(--light-beige);
     padding: 5px 10px;
     border-radius: 5px;
+    overflow-wrap: anywhere;
 }
 
-/* Color scheme cards */
+/* Colour scheme cards */
 .color-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -111,7 +111,7 @@ code {
 }
 
 .color-card {
-    border: 1px solid #BDB9AA;
+    border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
     background-color: var(--white);
@@ -121,20 +121,20 @@ code {
     height: 75px;
 }
 
-.forest {
-    background-color: var(--forest);
+.burgundy {
+    background-color: var(--burgundy);
 }
 
 .cream {
     background-color: var(--cream);
 }
 
-.gold {
-    background-color: var(--gold);
+.orange {
+    background-color: var(--orange);
 }
 
-.charcoal {
-    background-color: var(--charcoal);
+.chocolate {
+    background-color: var(--chocolate);
 }
 
 .color-info {
@@ -146,10 +146,9 @@ code {
     font-size: 0.9rem;
 }
 
-/* Typography examples */
 .font-example {
     padding: 15px 20px;
-    border-left: 5px solid var(--gold);
+    border-left: 5px solid var(--orange);
     background-color: var(--white);
     margin-bottom: 15px;
 }
@@ -162,9 +161,8 @@ code {
     font-family: 'Open Sans', sans-serif;
 }
 
-/* Wireframes */
 .wireframe {
-    border: 2px solid var(--forest);
+    border: 2px solid var(--burgundy);
     background-color: var(--white);
     padding: 12px;
     margin: 20px auto 35px;
@@ -181,21 +179,23 @@ code {
 }
 
 .wf-header {
-    background-color: var(--forest);
+    background-color: var(--burgundy);
     color: var(--white);
     padding: 18px;
     font-weight: bold;
 }
 
 .wf-nav {
-    background-color: #E5EBD9;
+    background-color: var(--light-beige);
+    color: var(--chocolate);
     padding: 12px;
     margin-top: 8px;
     font-weight: bold;
 }
 
 .wf-hero {
-    background-color: #D8C9A7;
+    background-color: var(--orange);
+    color: var(--white);
     min-height: 110px;
     margin-top: 10px;
     padding: 25px 10px;
@@ -205,19 +205,20 @@ code {
 }
 
 .wf-content {
-    border: 1px solid #BDB9AA;
+    border: 1px solid var(--border);
     padding: 12px;
     margin-top: 12px;
 }
 
 .wf-heading {
     font-weight: bold;
-    color: var(--forest);
+    color: var(--burgundy);
     margin-bottom: 10px;
 }
 
 .wf-image {
-    background-color: #E5EBD9;
+    background-color: var(--light-beige);
+    color: var(--chocolate);
     padding: 25px 10px;
     margin: 10px 0;
     font-size: 0.85rem;
@@ -225,13 +226,14 @@ code {
 
 .wf-text {
     background-color: var(--cream);
+    color: var(--chocolate);
     padding: 12px;
     font-size: 0.85rem;
 }
 
 .wf-button {
-    background-color: var(--gold);
-    color: var(--charcoal);
+    background-color: var(--orange);
+    color: var(--white);
     padding: 12px;
     margin: 15px auto;
     max-width: 250px;
@@ -239,7 +241,7 @@ code {
 }
 
 .wf-footer {
-    background-color: var(--forest);
+    background-color: var(--burgundy);
     color: var(--white);
     padding: 18px;
     margin-top: 12px;
@@ -252,9 +254,8 @@ code {
     gap: 15px;
 }
 
-/* Footer */
 footer {
-    background-color: var(--forest);
+    background-color: var(--burgundy);
     color: var(--white);
     text-align: center;
     padding: 20px;
@@ -264,8 +265,8 @@ footer p {
     margin: 5px;
 }
 
-/* Mobile responsive design */
 @media screen and (max-width: 600px) {
+
     header {
         padding: 25px 15px;
     }
@@ -278,7 +279,6 @@ footer p {
         width: 55px;
         height: 55px;
         font-size: 28px;
-        flex-shrink: 0;
     }
 
     h1 {
