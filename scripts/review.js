@@ -1,6 +1,5 @@
+
 const params = new URLSearchParams(window.location.search);
-
-
 
 const products = [
     {
@@ -25,13 +24,9 @@ const products = [
     }
 ];
 
-
 const productId = params.get("product");
-
 const rating = params.get("rating");
-
 const installationDate = params.get("installationDate");
-
 
 const selectedProduct = products.find(
     (product) => product.id === productId
@@ -39,18 +34,17 @@ const selectedProduct = products.find(
 
 const validRating = ["1", "2", "3", "4", "5"].includes(rating);
 
-const validDate = /^\d{4}-\d{2}-\d{2}$/.test(installationDate || "");
+const validDate = /^\d{4}-\d{2}-\d{2}$/.test(
+    installationDate || ""
+);
 
 const validSubmission =
     selectedProduct && validRating && validDate;
 
-
 if (validSubmission) {
-
 
     document.querySelector("#product").textContent =
         selectedProduct.name;
-
 
     document.querySelector("#rating").textContent =
         `${rating} out of 5 stars`;
@@ -58,14 +52,12 @@ if (validSubmission) {
     document.querySelector("#installationDate").textContent =
         installationDate;
 
-
     const features = params.getAll("features");
 
     document.querySelector("#features").textContent =
         features.length > 0
             ? features.join(", ")
             : "None selected";
-
 
     document.querySelector("#writtenReview").textContent =
         params.get("writtenReview") ||
@@ -81,10 +73,7 @@ if (validSubmission) {
 
     reviewCount++;
 
-    localStorage.setItem(
-        "reviewCount",
-        reviewCount
-    );
+    localStorage.setItem("reviewCount", reviewCount);
 
     document.querySelector("#reviewCount").textContent =
         reviewCount;

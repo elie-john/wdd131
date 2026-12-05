@@ -1,96 +1,69 @@
-
 <!doctype html>
 <html lang="en-ZA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Product Review Form. Share your experience, rate products and provide feedback.">
-
     <meta name="author" content="Eliejohn Tambwe">
-
     <title>Product Review | WDD131</title>
-
     <link rel="stylesheet" href="styles/form.css">
     <script src="scripts/form.js" defer></script>
 </head>
 
 <body>
-
     <header>
         <h1>Product Review</h1>
     </header>
 
     <main>
-
         <form method="get" action="review.html">
 
-
             <div class="form-group">
-
                 <label for="productName">
                     Product Name <span class="required">*</span>
                 </label>
 
                 <select id="productName" name="product" required>
-
-                    <option value="" disabled selected>
-                        Choose a Product ...
-                    </option>
-
+                    <option value="" disabled selected>Select a Product ...</option>
                 </select>
-
             </div>
 
-
             <fieldset class="form-group">
-
                 <legend>
                     Overall Rating <span class="required">*</span>
                 </legend>
 
                 <div class="rating-options">
-
                     <div class="rating-option">
-                        <input type="radio" id="rating1"
-                            name="rating" value="1" required>
+                        <input type="radio" id="rating1" name="rating" value="1" required>
                         <label for="rating1">☆</label>
                     </div>
 
                     <div class="rating-option">
-                        <input type="radio" id="rating2"
-                            name="rating" value="2" required>
+                        <input type="radio" id="rating2" name="rating" value="2" required>
                         <label for="rating2">☆☆</label>
                     </div>
 
                     <div class="rating-option">
-                        <input type="radio" id="rating3"
-                            name="rating" value="3" required>
+                        <input type="radio" id="rating3" name="rating" value="3" required>
                         <label for="rating3">☆☆☆</label>
                     </div>
 
                     <div class="rating-option">
-                        <input type="radio" id="rating4"
-                            name="rating" value="4" required>
+                        <input type="radio" id="rating4" name="rating" value="4" required>
                         <label for="rating4">☆☆☆☆</label>
                     </div>
 
                     <div class="rating-option">
-                        <input type="radio" id="rating5"
-                            name="rating" value="5" required>
+                        <input type="radio" id="rating5" name="rating" value="5" required>
                         <label for="rating5">☆☆☆☆☆</label>
                     </div>
-
                 </div>
-
             </fieldset>
 
-
             <div class="form-group">
-
                 <label for="installationDate">
-                    Date of Installation
-                    <span class="required">*</span>
+                    Date of Installation <span class="required">*</span>
                 </label>
 
                 <input
@@ -99,12 +72,9 @@
                     name="installationDate"
                     required
                 >
-
             </div>
 
-
             <fieldset class="form-group">
-
                 <legend>
                     Which features did you find useful in the product?
                     <br>
@@ -112,65 +82,29 @@
                 </legend>
 
                 <div class="checkbox-option">
-
-                    <input
-                        type="checkbox"
-                        id="durability"
-                        name="features"
-                        value="Durability"
-                    >
-
+                    <input type="checkbox" id="durability" name="features" value="Durability">
                     <label for="durability">Durability</label>
-
                 </div>
 
                 <div class="checkbox-option">
-
-                    <input
-                        type="checkbox"
-                        id="easeOfUse"
-                        name="features"
-                        value="Ease of Use"
-                    >
-
+                    <input type="checkbox" id="easeOfUse" name="features" value="Ease of Use">
                     <label for="easeOfUse">Ease of Use</label>
-
                 </div>
 
                 <div class="checkbox-option">
-
-                    <input
-                        type="checkbox"
-                        id="performance"
-                        name="features"
-                        value="Performance"
-                    >
-
+                    <input type="checkbox" id="performance" name="features" value="Performance">
                     <label for="performance">Performance</label>
-
                 </div>
 
                 <div class="checkbox-option">
-
-                    <input
-                        type="checkbox"
-                        id="design"
-                        name="features"
-                        value="Design"
-                    >
-
+                    <input type="checkbox" id="design" name="features" value="Design">
                     <label for="design">Design</label>
-
                 </div>
-
             </fieldset>
 
-
             <div class="form-group">
-
                 <label for="writtenReview">
-                    Written Review
-                    <span class="optional">(Optional)</span>
+                    Written Review <span class="optional">(Optional)</span>
                 </label>
 
                 <textarea
@@ -178,15 +112,11 @@
                     name="writtenReview"
                     rows="6"
                 ></textarea>
-
             </div>
 
-
             <div class="form-group">
-
                 <label for="userName">
-                    Your Name
-                    <span class="optional">(Optional)</span>
+                    Your Name <span class="optional">(Optional)</span>
                 </label>
 
                 <input
@@ -195,37 +125,21 @@
                     name="userName"
                     autocomplete="name"
                 >
-
             </div>
 
+            <input type="submit" value="Post Review" class="submit-button">
 
-            <input
-                type="submit"
-                value="Post Review"
-                class="submit-button"
-            >
-
-            <p class="required-note">
-                * Required fields
-            </p>
-
+            <p class="required-note">* Required fields</p>
         </form>
-
     </main>
 
-
     <footer>
-
         <p>
             &copy; <span id="currentYear"></span>
             🌺 Eliejohn Tambwe 🌺
         </p>
-
         <p>South Africa</p>
-
         <p id="lastModified"></p>
-
     </footer>
-
 </body>
 </html>

@@ -1,3 +1,4 @@
+
 const products = [
     {
         id: "fc-1888",
@@ -29,15 +30,12 @@ const products = [
 const productSelect = document.querySelector("#productName");
 
 products.forEach((product) => {
-
     const option = document.createElement("option");
 
     option.value = product.id;
-
     option.textContent = product.name;
 
     productSelect.appendChild(option);
-
 });
 
 document.querySelector("#currentYear").textContent =
